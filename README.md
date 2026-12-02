@@ -1,12 +1,12 @@
 ![License](https://img.shields.io/github/license/mausimus/ShaderGlass?color=red) ![GitHub Stars](https://img.shields.io/github/stars/mausimus/ShaderGlass?color=yellow) ![Downloads](https://img.shields.io/github/downloads/mausimus/ShaderGlass/total) ![Latest Release](https://img.shields.io/github/release-date/mausimus/ShaderGlass?label=latest%20release&color=blue) ![Beta Release](https://img.shields.io/github/release-date-pre/mausimus/ShaderGlass?label=beta%20release&color=orange)
 
-## DISCLAIMER! Modified by your everyday idiot with zero coding knowledge and ability, using AI (Gemini, the free one), double checked and audited across multiple chats for almost a week to find any discrepancies/bugs/errors as best as I could until all chats said that it is good.
+## DISCLAIMER! Modified using AI (Gemini, the free one), double, heck, quadruple checked and audited across multiple chats to find any discrepancies/bugs/errors as best as I could, until all chats said that it is a true 1:1 implementation of RetroArch Nightly's HDR.
 
 ## Credits + a big thank you to mausimus & all contributors involed for ShaderGlass, Libretro & all contributors involved for RetroArch and its HDR & Inverse Tonemapping implementation, and finally, Google Gemini for helping me make this.
 
 ## Purpose of this fork
 
-I created this fork because ShaderGlass did not have HDR support, due to which I started using RetroArch (1.22.2, later Nightly) + WindowCast for HDR, and while it looked spectacular, WindowCast was... buggy, to say the least, and has been largely abandoned with no updates for years, and honestly it was a hassle to set up at first. I then thought, since the source code for both ShaderGlass and RetroArch is available, and since AI have gotten quite decent at coding, why not just do an exact mathematical 1:1 implementation of RetroArch Nightly's HDR inside ShaderGlass. As stated in the disclaimer, I understand AI have memory rot over large chats, so I kept opening fresh chats, uploaded all necessary source files (over 40 for RetroArch), and asked it to compare/audit and confirm if the math was an exact 1:1 replication. After doing that multiple times, now ShaderGlass has proper HDR support (literally has RetroArch's HDR). I asked Gemini to make a changelog or PR Description, and pasted its response below with a few edits/corrections:
+I created this fork because ShaderGlass did not have HDR support, due to which I started using RetroArch (1.22.2, later Nightly) + WindowCast for HDR, and while it looked spectacular, WindowCast was... buggy, to say the least, and has been largely abandoned with no updates for years, and honestly it was a hassle to set up at first. I then thought, since the source code for both ShaderGlass and RetroArch is available, and since AI have gotten accetable at coding, why not just do an exact mathematical 1:1 implementation of RetroArch Nightly's HDR inside ShaderGlass. As stated in the disclaimer, I understand AI have memory rot over large chats, so I kept opening fresh chats, uploaded all necessary source files (over 40 for RetroArch), and asked it to compare/audit and confirm if the math was an exact 1:1 replication. After doing that multiple times, now ShaderGlass has proper HDR support (literally has RetroArch's HDR). I asked Gemini to make a changelog or PR Description, and pasted its response below with a few edits/corrections:
 
 ## Summary
 Implements true 10-bit PQ HDR10 rendering pipeline (1:1 RetroArch D3D11 HDR port). Replaces the placeholder 16-bit scRGB swapchain toggle with a full 10-bit ST.2084 PQ (Rec.2020) HDR10 output pipeline matching RetroArch's D3D11 HDR implementation (`hdr_sm5.hlsl.h` / `d3d11.c` / `dxgi_common.c`).
@@ -29,7 +29,7 @@ Previously, enabling **Use HDR** switched the swapchain format without performin
   - Persists the **Use HDR** option in the registry and enforces Flip presentation mode when HDR is active.
 
 ## Testing
-- I verified using standard SDR Slang presets, specifically `crt-guest-advanced-ntsc` on a Lenovo Legion 5 100% DCI-P3 1600p WQXGA OLED EDO EF10QBC64.C panel (`1015` nits peak). I don't use Sony Megatron or MegaBezel so haven't tested those, or any, HDR CRT Shader.
+- I tested and verified this using standard SDR Slang presets, specifically `crt-guest-advanced-ntsc` on a Lenovo Legion 5 100% DCI-P3 1600p WQXGA OLED EDO EF10QBC64.C panel (`1015` peak HDR nits). I don't use Sony Megatron or MegaBezel so haven't tested those, or any, HDR CRT Shader.
 - Confirmed dynamic peak luminance detection via `IDXGIOutput6` (`Use Display Peak`) and clean fallback when Windows HDR is toggled off.
 
 Dear mausimus, if you read this, if everything looks good in your testing, would you consider merging this into ShaderGlass upstream?
