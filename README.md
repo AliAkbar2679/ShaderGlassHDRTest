@@ -1,6 +1,6 @@
 ![License](https://img.shields.io/github/license/mausimus/ShaderGlass?color=red) ![GitHub Stars](https://img.shields.io/github/stars/mausimus/ShaderGlass?color=yellow) ![Downloads](https://img.shields.io/github/downloads/mausimus/ShaderGlass/total) ![Latest Release](https://img.shields.io/github/release-date/mausimus/ShaderGlass?label=latest%20release&color=blue) ![Beta Release](https://img.shields.io/github/release-date-pre/mausimus/ShaderGlass?label=beta%20release&color=orange)
 
-## DISCLAIMER! Modified using AI (Gemini, the free one), double, heck, quadruple checked and audited across multiple chats to find any discrepancies/bugs/errors as best as I could, until all chats said that it is a true 1:1 implementation of RetroArch Nightly's HDR.
+## DISCLAIMER! Modified using AI (Gemini, the free one), audited across multiple chats for to find any discrepancies/bugs/errors as best as I could, until all chats said that it is a true 1:1 implementation of RetroArch Nightly's HDR.
 
 ## Credits + a big thank you to mausimus & all contributors involed for ShaderGlass, Libretro & all contributors involved for RetroArch and its HDR & Inverse Tonemapping implementation, and finally, Google Gemini for helping me make this.
 
